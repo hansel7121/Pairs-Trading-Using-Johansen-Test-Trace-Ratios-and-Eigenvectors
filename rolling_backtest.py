@@ -13,7 +13,6 @@ def run_rolling_backtest_2024():
     - Repeat 4 times (Q1, Q2, Q3, Q4)
     """
 
-    # Define quarters for 2024
     quarters = [
         {
             'train_start': '2023-01-01', 'train_end': '2024-01-01',
@@ -53,7 +52,6 @@ def run_rolling_backtest_2024():
         print(f"Training: {quarter['train_start']} to {quarter['train_end']}")
         print(f"Trading:  {quarter['trade_start']} to {quarter['trade_end']}")
 
-        # 1. Find Top 3 Pairs
         print("\nFinding top 3 cointegrating pairs...")
         top_pairs = find_top_pairs(quarter['train_start'], quarter['train_end'], n=3, verbose=False)
 
@@ -96,8 +94,7 @@ def run_rolling_backtest_2024():
 
             quarter_equity_curves.append(equity_curve)
 
-        # Combine equity curves for the quarter
-        # Align indices just in case
+
         if quarter_equity_curves:
             combined_equity = sum(quarter_equity_curves)
 

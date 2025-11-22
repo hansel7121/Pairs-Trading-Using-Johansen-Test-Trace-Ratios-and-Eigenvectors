@@ -12,6 +12,7 @@ This repository contains a backtesting framework for pairs trading using the Joh
 - Johansen Test for cointegration
 - Trace Ratios for pair selection
 - Eigenvectors for optimal portfolio weights
+- OLS Regression for calculating Half-Life
 - Rolling backtesting framework
 - Sector filtering
 - Dynamic entry/exit based on z-scores
@@ -27,7 +28,7 @@ pip install -r requirements.txt
 # Usage (run each file in this order)
 
 cointegration_search.py:
-Finds the best 3 cointegration pairs for a given time period with a 1 year lookback period. Graphs the trace ratio and eigenvectors for each pair.
+Finds the best 3 cointegration pairs for a given time period with a 1 year lookback period. Graphs the trace ratio and eigenvectors for each pair. Also runs OLS Regression for calculating Half-Life.
 
 pairs_trading_backtest.py:
 Runs a backtest for a given pair of stocks using the Johansen test, trace ratio, and eigenvectors to identify and trade cointegrated pairs. The results include:
